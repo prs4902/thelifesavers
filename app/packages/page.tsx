@@ -1,36 +1,39 @@
 import type { Metadata } from "next";
 import { PackagesPageClient } from "@/components/packages/PackagesPageClient";
 import { PackagesTrustAndFAQ } from "@/components/packages/PackagesTrustAndFAQ";
-import { HEALTH_PACKAGES_FAQ } from "@/data/healthPackages";
+import { HEALTH_PACKAGES, HEALTH_PACKAGES_FAQ } from "@/data/healthPackages";
+import { BRAND_NAME, SITE_URL } from "@/data/siteConfig";
 
 export const metadata: Metadata = {
-  title: "Health Packages & Diagnostic Checkup Bundles",
+  title: "Health Checkup Packages & Full Body Blood Tests",
   description:
-    "Explore preventive health checkup packages, compare test inclusions side by side, check pincode availability, and book lab tests online on The Life Savers.",
+    "Explore preventive health checkup packages, full body checkups, thyroid, diabetes HbA1c, liver, kidney & vitamin blood test bundles. Compare inclusions and book online with The Life Savers.",
   keywords: [
     "health checkup packages",
-    "diagnostic test bundles",
     "full body health checkup",
+    "diagnostic test bundles",
     "blood test online booking",
     "preventive health screening",
     "home sample collection",
+    "thyroid profile test",
+    "diabetes care package",
     "The Life Savers",
   ],
   alternates: {
     canonical: "/packages",
   },
   openGraph: {
-    title: "Health Packages & Diagnostic Checkup Bundles | The Life Savers",
+    title: `Health Checkup Packages & Full Body Blood Tests | ${BRAND_NAME}`,
     description:
-      "Compare preventive health checkup packages, inspect included tests, validate pincode availability, and book lab tests online.",
-    url: "/packages",
+      "Compare preventive health checkup packages, inspect included tests, check pincode availability, and book diagnostic tests online.",
+    url: `${SITE_URL}/packages`,
     type: "website",
-    siteName: "The Life Savers",
+    siteName: BRAND_NAME,
     locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Health Packages & Diagnostic Checkup Bundles | The Life Savers",
+    title: `Health Checkup Packages & Full Body Blood Tests | ${BRAND_NAME}`,
     description:
       "Explore preventive health checkup packages, compare included tests, and book diagnostic services online.",
   },
@@ -56,13 +59,13 @@ export default function PackagesPage() {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://example.com/",
+        item: `${SITE_URL}/`,
       },
       {
         "@type": "ListItem",
         position: 2,
-        name: "Packages",
-        item: "https://example.com/packages",
+        name: "Health Packages",
+        item: `${SITE_URL}/packages`,
       },
     ],
   };
@@ -70,16 +73,41 @@ export default function PackagesPage() {
   const webPageJsonLd = {
     "@context": "https://schema.org",
     "@type": "MedicalWebPage",
-    name: "Health Packages & Diagnostic Checkup Bundles | The Life Savers",
-    url: "https://example.com/packages",
+    name: `Health Checkup Packages & Full Body Blood Tests | ${BRAND_NAME}`,
+    url: `${SITE_URL}/packages`,
     description:
       "Explore preventive health checkup packages, compare test inclusions, check location availability, and book diagnostic tests online.",
     inLanguage: "en-IN",
     publisher: {
-      "@type": "Organization",
-      name: "The Life Savers",
-      url: "https://example.com",
+      "@type": "MedicalOrganization",
+      name: BRAND_NAME,
+      url: SITE_URL,
     },
+  };
+
+  const offerCatalogJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Preventive Health Checkup Packages",
+    itemListElement: HEALTH_PACKAGES.map((pkg, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: `${SITE_URL}/packages/${pkg.slug}`,
+      item: {
+        "@type": "Product",
+        name: pkg.name,
+        description: pkg.shortDescription,
+        category: pkg.primaryCategory,
+        url: `${SITE_URL}/packages/${pkg.slug}`,
+        offers: {
+          "@type": "Offer",
+          price: pkg.price,
+          priceCurrency: "INR",
+          availability: "https://schema.org/InStock",
+          url: `${SITE_URL}/packages/${pkg.slug}`,
+        },
+      },
+    })),
   };
 
   const faqJsonLd = {
@@ -100,15 +128,19 @@ export default function PackagesPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([breadcrumbJsonLd, webPageJsonLd, faqJsonLd]),
+          __html: JSON.stringify([
+            breadcrumbJsonLd,
+            webPageJsonLd,
+            offerCatalogJsonLd,
+            faqJsonLd,
+          ]),
         }}
       />
       <PackagesPageClient
-        brandTitle="The Life Savers"
+        brandTitle={BRAND_NAME}
         logoSrc="/images/TLS_-_Logo.png"
         trustAndFaqSection={<PackagesTrustAndFAQ />}
       />
     </>
   );
 }
-

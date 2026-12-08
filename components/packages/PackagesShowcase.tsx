@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import {
   ArrowRight,
   Check,
@@ -356,7 +357,12 @@ export function PackagesShowcase({
                       </div>
 
                       <h3 className="text-[24px] font-normal leading-[30px] tracking-[-0.8px] text-[#192324]">
-                        {pkg.name}
+                        <Link
+                          href={`/packages/${pkg.slug}`}
+                          className="underline-offset-4 hover:underline"
+                        >
+                          {pkg.name}
+                        </Link>
                       </h3>
 
                       <p className="text-[15px] leading-[22px] tracking-[-0.2px] text-[#192324]/65">
