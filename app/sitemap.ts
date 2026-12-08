@@ -1,30 +1,24 @@
 import type { MetadataRoute } from "next";
-import { HEALTH_PACKAGES } from "@/data/healthPackages";
-import { SITE_URL } from "@/data/siteConfig";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = "2026-12-09";
-
-  const packageEntries: MetadataRoute.Sitemap = HEALTH_PACKAGES.map((pkg) => ({
-    url: `${SITE_URL}/packages/${pkg.slug}`,
-    lastModified,
-    changeFrequency: "weekly",
-    priority: 0.9,
-  }));
-
   return [
     {
-      url: `${SITE_URL}/`,
-      lastModified,
+      url: "https://example.com/",
+      lastModified: "2026-12-08",
       changeFrequency: "weekly",
       priority: 1,
     },
     {
-      url: `${SITE_URL}/packages`,
-      lastModified,
+      url: "https://example.com/packages",
+      lastModified: "2026-12-08",
       changeFrequency: "weekly",
       priority: 0.95,
     },
-    ...packageEntries,
+    {
+      url: "https://example.com/explore-package-same-theme",
+      lastModified: "2026-12-09",
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
   ];
 }

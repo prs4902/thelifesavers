@@ -2,31 +2,86 @@ import type { Metadata } from "next";
 import { PackagesPageClient } from "@/components/packages/PackagesPageClient";
 import { PackagesTrustAndFAQ } from "@/components/packages/PackagesTrustAndFAQ";
 import { HEALTH_PACKAGES_FAQ } from "@/data/healthPackages";
-import { BRAND_NAME, SITE_URL } from "@/data/siteConfig";
 
 export const metadata: Metadata = {
-  title: "Health Checkup Packages (Medical Red & White Edition)",
+  title: "Explore Package same theme",
   description:
-    "Explore preventive health checkup packages, compare test inclusions side by side, check pincode availability, and book diagnostic tests online with The Life Savers.",
+    "Physician-curated preventive health checkup packages, side-by-side test comparisons, pincode availability checks, and diagnostic lab booking.",
+  keywords: [
+    "health checkup packages",
+    "diagnostic test bundles",
+    "full body health checkup",
+    "blood test online booking",
+    "preventive health screening",
+    "home sample collection",
+    "The Life Savers",
+  ],
   alternates: {
-    canonical: "/packages",
+    canonical: "/explore-package-same-theme",
   },
   openGraph: {
-    title: `Health Checkup Packages | ${BRAND_NAME}`,
+    title: "Explore Package same theme | The Life Savers",
     description:
       "Compare preventive health checkup packages, inspect included tests, validate pincode availability, and book diagnostic services online.",
-    url: `${SITE_URL}/packages`,
+    url: "/explore-package-same-theme",
     type: "website",
-    siteName: BRAND_NAME,
+    siteName: "The Life Savers",
     locale: "en_IN",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Explore Package same theme | The Life Savers",
+    description:
+      "Explore preventive health checkup packages, compare included tests, and book diagnostic services online.",
+  },
   robots: {
-    index: false,
+    index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
   },
 };
 
 export default function ExplorePackageSameThemePage() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://example.com/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Explore Package same theme",
+        item: "https://example.com/explore-package-same-theme",
+      },
+    ],
+  };
+
+  const webPageJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    name: "Explore Package same theme | The Life Savers",
+    url: "https://example.com/explore-package-same-theme",
+    description:
+      "Explore preventive health checkup packages, compare test inclusions, check location availability, and book diagnostic tests online.",
+    inLanguage: "en-IN",
+    publisher: {
+      "@type": "Organization",
+      name: "The Life Savers",
+      url: "https://example.com",
+    },
+  };
+
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -45,12 +100,12 @@ export default function ExplorePackageSameThemePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqJsonLd),
+          __html: JSON.stringify([breadcrumbJsonLd, webPageJsonLd, faqJsonLd]),
         }}
       />
       <PackagesPageClient
         variant="doctors"
-        brandTitle={BRAND_NAME}
+        brandTitle="The Life Savers"
         logoSrc="/images/TLS_-_Logo.png"
         trustAndFaqSection={<PackagesTrustAndFAQ variant="doctors" />}
       />
