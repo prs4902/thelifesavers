@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fffafa;
+  --foreground: #101018;
+  --brand-surface: #ffffff;
+  --brand-blush: #fff5f6;
+  --brand-blush-strong: #ffe7eb;
+  --brand-border: #f8d4da;
+  --brand-primary: #dc2626;
+  --brand-primary-deep: #b91c1c;
+  --brand-accent-orange: #f97316;
+  --brand-muted: #475569;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+/* Glassmorphic sticky header */
+.brand-header-glass {
+  background: rgba(255, 250, 250, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: rgba(244, 161, 174, 0.35);
+}
+
+/* Native <dialog> modal scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Native <details> smooth disclosure animation & marker reset */
+details.brand-disclosure > summary {
+  list-style: none;
+}
+
+details.brand-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.brand-disclosure::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details.brand-disclosure:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.brand-disclosure::details-content {
+    transition: block-size 0.28s ease-in-out, content-visibility 0.28s ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Hide scrollbars on horizontal chip rail while keeping scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Scroll-driven funnel section ("How Booking Works") */
+.hw-tf-card {
+  background: rgba(37, 42, 45, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.45s ease, box-shadow 0.45s ease;
+}
+
+.hw-tf-card .hw-tf-txt {
+  opacity: 0.35;
+  transition: opacity 0.45s ease;
+}
+
+.hw-tf-card[data-on="1"] {
+  border-color: #e6f4ea;
+  box-shadow: 0 0 22px rgba(230, 244, 234, 0.85),
+    inset 0 0 0 1px #e6f4ea;
+}
+
+.hw-tf-card[data-on="1"] .hw-tf-txt {
+  opacity: 1;
+}
+
+.hw-tf-hl {
+  color: #7e868a;
+  text-shadow: none;
+  transition: color 0.5s ease, text-shadow 0.7s ease;
+}
+
+.hw-tf-hl[data-on="1"],
+.hw-tf-rev[data-on="1"] .hw-tf-hl {
+  color: #f4fbf6;
+  text-shadow: 0 0 8px rgba(230, 244, 234, 0.95),
+    0 0 22px rgba(230, 244, 234, 0.8),
+    0 0 48px rgba(230, 244, 234, 0.55),
+    0 0 90px rgba(230, 244, 234, 0.35);
+}
+
+.hw-tf-rev {
+  opacity: 0.3;
+  transition: opacity 0.6s ease;
+}
+
+.hw-tf-rev[data-on="1"] {
+  opacity: 1;
+}
+
+/* Doctors red & white clinical theme overrides for funnel & body explorer */
+[data-theme-variant="doctors"] .hw-tf-card {
+  background: rgba(34, 15, 19, 0.94);
+  border-color: rgba(254, 202, 202, 0.16);
+}
+
+[data-theme-variant="doctors"] .hw-tf-card[data-on="1"] {
+  border-color: #ffffff;
+  box-shadow: 0 0 22px rgba(220, 38, 38, 0.65),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+}
+
+[data-theme-variant="doctors"] .hw-tf-hl[data-on="1"],
+[data-theme-variant="doctors"] .hw-tf-rev[data-on="1"] .hw-tf-hl {
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.9),
+    0 0 24px rgba(239, 68, 68, 0.8),
+    0 0 54px rgba(220, 38, 38, 0.55);
+}
+
+/* Coframe-inspired page styles for /packages */
+@keyframes cfMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes cfEyebrowPx {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  35% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes cfEyebrowShine {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+.cf-eyebrow-px {
+  animation: cfEyebrowPx 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.cf-eyebrow-shine {
+  --cf-shine: rgba(25, 35, 36, 0.38);
+  background-image: linear-gradient(
+    90deg,
+    currentColor 0%,
+    currentColor 32%,
+    var(--cf-shine) 50%,
+    currentColor 68%,
+    currentColor 100%
+  );
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: cfEyebrowShine 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.cf-eyebrow-shine[data-dark="true"] {
+  --cf-shine: rgba(255, 255, 255, 0.32);
+}
+
+.cf-marquee-track {
+  animation: cfMarquee 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-eyebrow-px,
+  .cf-eyebrow-shine,
+  .cf-marquee-track {
+    animation: none;
+  }
+}
+
+
+
