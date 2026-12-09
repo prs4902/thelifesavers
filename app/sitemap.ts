@@ -14,5 +14,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.95,
     },
+    {
+      url: "https://thelifesavers.in/health-packages",
+      lastModified: "2026-12-10",
+      changeFrequency: "weekly",
+      priority: 0.98,
+    },
   ];
 }

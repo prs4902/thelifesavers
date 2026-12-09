@@ -13,6 +13,12 @@ export default function Home() {
         >
           Explore Packages (New Page)
         </Link>
+        <Link
+          href="/health-packages"
+          className="inline-flex min-h-11 items-center rounded-full bg-[#DE2825] px-6 py-2.5 text-sm font-bold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#C41E1B]"
+        >
+          Health Packages (Marketplace)
+        </Link>
       </div>
     </main>
   );
