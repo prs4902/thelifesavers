@@ -4,10 +4,7 @@ import { ArrowRight, Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import {
-  getPackagesTheme,
-  type PackagesThemeVariant,
-} from "@/data/packagesTheme";
+import { PACKAGES_THEME } from "@/data/packagesTheme";
 
 const NAV_ITEMS = [
   { label: "Packages", href: "#packages-showcase" },
@@ -19,16 +16,14 @@ const NAV_ITEMS = [
 
 export function PackagesNavbar({
   onQuickBook,
-  variant = "coframe",
   brandTitle = "Packages Page Design",
   logoSrc,
 }: {
   onQuickBook: () => void;
-  variant?: PackagesThemeVariant;
   brandTitle?: string;
   logoSrc?: string;
 }) {
-  const t = getPackagesTheme(variant);
+  const t = PACKAGES_THEME;
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [scrollY, setScrollY] = useState(0);
   const mobileDialogRef = useRef<HTMLDialogElement>(null);
@@ -147,19 +142,11 @@ export function PackagesNavbar({
               <span
                 className="grid h-6 w-6 place-items-center rounded-[6px] text-xs font-bold"
                 style={{
-                  background: t.isDoctors
-                    ? "#DC2626"
-                    : isDark
-                    ? "#FFFFFF"
-                    : "#1F212F",
-                  color: t.isDoctors
-                    ? "#FFFFFF"
-                    : isDark
-                    ? "#1F212F"
-                    : "#FFFFFF",
+                  background: isDark ? "#FFFFFF" : "#1F212F",
+                  color: isDark ? "#1F212F" : "#FFFFFF",
                 }}
               >
-                {t.isDoctors ? "+" : "P"}
+                P
               </span>
             )}
             <span className="text-[15px] font-medium tracking-[-0.02em]">
@@ -206,11 +193,7 @@ export function PackagesNavbar({
               <button
                 type="button"
                 onClick={onQuickBook}
-                className={`ml-1 inline-flex h-[34px] shrink-0 items-center justify-center rounded-full px-3.5 text-[13px] font-medium text-white transition ${
-                  t.isDoctors
-                    ? "bg-gradient-to-r from-[#B91C1C] via-[#DC2626] to-[#EF4444] hover:brightness-110"
-                    : "bg-[#1F212F] hover:bg-[#31354a]"
-                }`}
+                className="ml-1 inline-flex h-[34px] shrink-0 items-center justify-center rounded-full bg-[#1F212F] px-3.5 text-[13px] font-medium text-white transition hover:bg-[#31354a]"
               >
                 Book a test
               </button>
@@ -230,19 +213,11 @@ export function PackagesNavbar({
             <button
               type="button"
               onClick={onQuickBook}
-              className={`inline-flex h-10 items-center justify-center rounded-[8px] px-4 text-[14px] font-medium transition-colors ${
-                t.isDoctors
-                  ? "bg-gradient-to-r from-[#B91C1C] via-[#DC2626] to-[#EF4444] text-white shadow-sm hover:brightness-110"
-                  : ""
-              }`}
-              style={
-                t.isDoctors
-                  ? undefined
-                  : {
-                      background: isDark ? "#FFFFFF" : "#1F212F",
-                      color: isDark ? "#1B2324" : "#FFFFFF",
-                    }
-              }
+              className="inline-flex h-10 items-center justify-center rounded-[8px] px-4 text-[14px] font-medium transition-colors"
+              style={{
+                background: isDark ? "#FFFFFF" : "#1F212F",
+                color: isDark ? "#1B2324" : "#FFFFFF",
+              }}
             >
               Book a test
             </button>
@@ -278,19 +253,11 @@ export function PackagesNavbar({
               <span
                 className="grid h-8 w-8 place-items-center rounded-full text-xs font-bold"
                 style={{
-                  background: t.isDoctors
-                    ? "#DC2626"
-                    : isDark
-                    ? "#FFFFFF"
-                    : "#1F212F",
-                  color: t.isDoctors
-                    ? "#FFFFFF"
-                    : isDark
-                    ? "#1F212F"
-                    : "#FFFFFF",
+                  background: isDark ? "#FFFFFF" : "#1F212F",
+                  color: isDark ? "#1F212F" : "#FFFFFF",
                 }}
               >
-                {t.isDoctors ? "+" : "P"}
+                P
               </span>
             )}
             <span className="text-sm font-medium">{brandTitle}</span>
@@ -300,19 +267,11 @@ export function PackagesNavbar({
             <button
               type="button"
               onClick={onQuickBook}
-              className={`h-9 rounded-full px-3.5 text-xs font-medium ${
-                t.isDoctors
-                  ? "bg-gradient-to-r from-[#B91C1C] via-[#DC2626] to-[#EF4444] text-white"
-                  : ""
-              }`}
-              style={
-                t.isDoctors
-                  ? undefined
-                  : {
-                      background: isDark ? "#FFFFFF" : "#1F212F",
-                      color: isDark ? "#1B2324" : "#FFFFFF",
-                    }
-              }
+              className="h-9 rounded-full px-3.5 text-xs font-medium"
+              style={{
+                background: isDark ? "#FFFFFF" : "#1F212F",
+                color: isDark ? "#1B2324" : "#FFFFFF",
+              }}
             >
               Book
             </button>
@@ -334,7 +293,7 @@ export function PackagesNavbar({
         aria-labelledby="cf-mobile-nav-title"
         {...({ closedby: "any" } as Record<string, string>)}
         className="m-0 h-full max-h-none w-full max-w-none p-6 text-white"
-        style={{ background: t.isDoctors ? "#14090B" : "#1B2324" }}
+        style={{ background: "#1B2324" }}
       >
         <div className="flex items-center justify-between border-b border-white/10 pb-4">
           <h2 id="cf-mobile-nav-title" className="text-base font-medium">

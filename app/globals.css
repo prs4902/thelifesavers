@@ -137,26 +137,6 @@ details.brand-disclosure:not([open])::details-content {
   opacity: 1;
 }
 
-/* Doctors red & white clinical theme overrides for funnel & body explorer */
-[data-theme-variant="doctors"] .hw-tf-card {
-  background: rgba(34, 15, 19, 0.94);
-  border-color: rgba(254, 202, 202, 0.16);
-}
-
-[data-theme-variant="doctors"] .hw-tf-card[data-on="1"] {
-  border-color: #ffffff;
-  box-shadow: 0 0 22px rgba(220, 38, 38, 0.65),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.9);
-}
-
-[data-theme-variant="doctors"] .hw-tf-hl[data-on="1"],
-[data-theme-variant="doctors"] .hw-tf-rev[data-on="1"] .hw-tf-hl {
-  color: #ffffff;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.9),
-    0 0 24px rgba(239, 68, 68, 0.8),
-    0 0 54px rgba(220, 38, 38, 0.55);
-}
-
 /* Coframe-inspired page styles for /packages */
 @keyframes cfMarquee {
   from {

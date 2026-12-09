@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { PackagesThemeVariant } from "@/data/packagesTheme";
 
 const PIXELS = [
   { x: 0, y: 0, o: 1, d: "0s" },
@@ -64,13 +63,7 @@ export function PixelEyebrow({
 /**
  * Scroll-driven gradient sweep text reveal matching Coframe's [data-text-burst].
  */
-export function TextBurstSpan({
-  text,
-  variant = "coframe",
-}: {
-  text: string;
-  variant?: PackagesThemeVariant;
-}) {
+export function TextBurstSpan({ text }: { text: string }) {
   const spanRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -120,9 +113,7 @@ export function TextBurstSpan({
         aria-hidden="true"
         style={{
           backgroundImage:
-            variant === "doctors"
-              ? "linear-gradient(90deg, rgb(185,28,28) 0%, rgb(239,68,68) 48%, rgba(239,68,68,0) 70%, rgba(239,68,68,0) 100%), linear-gradient(rgba(17,24,39,0.22), rgba(17,24,39,0.22))"
-              : "linear-gradient(90deg, rgb(116,129,64) 0%, rgb(69,130,126) 45%, rgba(69,130,126,0) 68%, rgba(69,130,126,0) 100%), linear-gradient(rgba(25,35,36,0.22), rgba(25,35,36,0.22))",
+            "linear-gradient(90deg, rgb(116,129,64) 0%, rgb(69,130,126) 45%, rgba(69,130,126,0) 68%, rgba(69,130,126,0) 100%), linear-gradient(rgba(25,35,36,0.22), rgba(25,35,36,0.22))",
           backgroundSize: "250% 100%, 100% 100%",
           backgroundPosition: "100% 0px, 0px 0px",
           backgroundRepeat: "no-repeat",

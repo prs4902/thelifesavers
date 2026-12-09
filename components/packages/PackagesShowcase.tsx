@@ -24,10 +24,7 @@ import type {
   PriceRangeOption,
   SortOption,
 } from "@/components/health-packages/PackageSearch";
-import {
-  getPackagesTheme,
-  type PackagesThemeVariant,
-} from "@/data/packagesTheme";
+import { PACKAGES_THEME } from "@/data/packagesTheme";
 import { PixelEyebrow, TextBurstSpan } from "./CoframePrimitives";
 
 interface PackagesShowcaseProps {
@@ -48,7 +45,6 @@ interface PackagesShowcaseProps {
   onViewTests: (pkg: HealthPackage) => void;
   onToggleCompare: (pkg: HealthPackage) => void;
   onBookNow: (pkg: HealthPackage) => void;
-  variant?: PackagesThemeVariant;
 }
 
 export function PackagesShowcase({
@@ -69,10 +65,8 @@ export function PackagesShowcase({
   onViewTests,
   onToggleCompare,
   onBookNow,
-  variant = "coframe",
 }: PackagesShowcaseProps) {
-  const t = getPackagesTheme(variant);
-  const isDoctors = t.isDoctors;
+  const t = PACKAGES_THEME;
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const mobileFilterRef = useRef<HTMLDialogElement>(null);
 
@@ -98,9 +92,7 @@ export function PackagesShowcase({
       <section
         id="packages-showcase"
         aria-labelledby="packages-showcase-title"
-        className={`px-5 pb-20 pt-16 md:px-12 md:pb-[112px] md:pt-24 lg:px-20 ${
-          isDoctors ? "bg-[#FFFFFF]" : "bg-[#FDFCFC]"
-        }`}
+        className="bg-[#FDFCFC] px-5 pb-20 pt-16 md:px-12 md:pb-[112px] md:pt-24 lg:px-20"
       >
         <div className="mx-auto flex max-w-[1100px] flex-col gap-10 md:gap-12">
           {/* Header */}
@@ -108,13 +100,11 @@ export function PackagesShowcase({
             <PixelEyebrow label="Health Checkup Bundles" />
             <h2
               id="packages-showcase-title"
-              className={`max-w-[920px] text-center text-[clamp(32px,4vw,48px)] font-normal leading-[1.08] tracking-[-0.04em] ${
-                isDoctors ? "text-[#111827]" : "text-[#192324]"
-              }`}
+              className="max-w-[920px] text-center text-[clamp(32px,4vw,48px)] font-normal leading-[1.08] tracking-[-0.04em] text-[#192324]"
             >
               Find the right checkup
               <br />
-              to <TextBurstSpan text="stay ahead of your health" variant={variant} />.
+              to <TextBurstSpan text="stay ahead of your health" />.
             </h2>
             <p className="max-w-[600px] text-[16px] leading-[24px] tracking-[-0.25px] text-[#192324]/65">
               Compare transparent package pricing, inspect included laboratory
@@ -123,13 +113,7 @@ export function PackagesShowcase({
           </div>
 
           {/* Search + Filters Bar */}
-          <div
-            className={`space-y-4 rounded-[14px] border p-4 sm:p-5 ${
-              isDoctors
-                ? "border-[#FECACA] bg-[#FEF2F2]"
-                : "border-[#192324]/10 bg-[#F7F8F6]"
-            }`}
-          >
+          <div className="space-y-4 rounded-[14px] border border-[#192324]/10 bg-[#F7F8F6] p-4 sm:p-5">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <search className="relative flex-1 lg:max-w-md">
                 <label htmlFor="cf-showcase-search" className="sr-only">
@@ -145,11 +129,7 @@ export function PackagesShowcase({
                   value={searchQuery}
                   onChange={(e) => onSearchChange(e.target.value)}
                   placeholder="Search packages or tests (e.g. Thyroid, CBC, HbA1c)..."
-                  className={`min-h-11 w-full rounded-[8px] border bg-white pl-10 pr-9 text-sm text-[#192324] placeholder:text-[#192324]/45 focus:outline-none ${
-                    isDoctors
-                      ? "border-[#FECACA] focus:border-[#DC2626]"
-                      : "border-[#192324]/15 focus:border-[#88964F]"
-                  }`}
+                  className="min-h-11 w-full rounded-[8px] border border-[#192324]/15 bg-white pl-10 pr-9 text-sm text-[#192324] placeholder:text-[#192324]/45 focus:border-[#88964F] focus:outline-none"
                 />
                 {searchQuery && (
                   <button
@@ -217,11 +197,7 @@ export function PackagesShowcase({
                     onClick={() => onSelectCategory(category)}
                     className={`min-h-9 shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                       active
-                        ? isDoctors
-                          ? "bg-gradient-to-r from-[#B91C1C] via-[#DC2626] to-[#EF4444] text-white shadow-xs"
-                          : "bg-[#1F212F] text-white"
-                        : isDoctors
-                        ? "border border-[#FECACA] bg-white text-[#111827]/80 hover:border-[#DC2626]/45 hover:text-[#B91C1C]"
+                        ? "bg-[#1F212F] text-white"
                         : "border border-[#192324]/12 bg-white text-[#192324]/75 hover:border-[#192324]/30 hover:text-[#192324]"
                     }`}
                   >
@@ -238,9 +214,7 @@ export function PackagesShowcase({
                     type="checkbox"
                     checked={onlyHomeCollection}
                     onChange={(e) => onToggleHomeCollection(e.target.checked)}
-                    className={`h-4 w-4 ${
-                      isDoctors ? "accent-[#DC2626]" : "accent-[#1F212F]"
-                    }`}
+                    className="h-4 w-4 accent-[#1F212F]"
                   />
                   <span>Home collection available</span>
                 </label>
@@ -254,11 +228,7 @@ export function PackagesShowcase({
                 <button
                   type="button"
                   onClick={onClearAll}
-                  className={`inline-flex items-center gap-1.5 rounded-full border bg-white px-3 py-1 text-xs font-medium ${
-                    isDoctors
-                      ? "border-[#FECACA] text-[#B91C1C] hover:bg-[#FEE2E2]"
-                      : "border-[#192324]/15 text-[#192324] hover:bg-[#EEF0E2]"
-                  }`}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#192324]/15 bg-white px-3 py-1 text-xs font-medium text-[#192324] hover:bg-[#EEF0E2]"
                 >
                   <RotateCcw className="h-3 w-3" aria-hidden="true" />
                   Clear all filters
@@ -322,15 +292,9 @@ export function PackagesShowcase({
                       duration: 0.38,
                       delay: Math.min((idx % 2) * 0.08, 0.2),
                     }}
-                    className={`group flex flex-col justify-between gap-5 rounded-[12px] border p-2 transition-all duration-300 hover:-translate-y-1 ${
-                      isDoctors ? "bg-white" : "bg-[#FDFCFC]"
-                    } ${
+                    className={`group flex flex-col justify-between gap-5 rounded-[12px] border bg-[#FDFCFC] p-2 transition-all duration-300 hover:-translate-y-1 ${
                       pkg.featured
-                        ? isDoctors
-                          ? "border-[#DC2626]/55 shadow-[0_22px_50px_-18px_rgba(220,38,38,0.22)]"
-                          : "border-[#88964F] shadow-[0_22px_50px_-18px_rgba(116,129,64,0.28)]"
-                        : isDoctors
-                        ? "border-[#FECACA] hover:border-[#DC2626]/45 hover:shadow-[0_20px_42px_-18px_rgba(220,38,38,0.14)]"
+                        ? "border-[#88964F] shadow-[0_22px_50px_-18px_rgba(116,129,64,0.28)]"
                         : "border-[#192324]/[0.09] hover:border-[#192324]/25 hover:shadow-[0_20px_42px_-18px_rgba(25,35,36,0.14)]"
                     }`}
                   >
@@ -340,11 +304,7 @@ export function PackagesShowcase({
                         <PixelEyebrow label={`${num} • ${pkg.primaryCategory}`} />
                         {pkg.featured && (
                           <span
-                            className={`rounded-[4px] px-2 py-0.5 text-[10px] uppercase tracking-[0.06em] ${
-                              isDoctors
-                                ? "bg-[#FEE2E2] text-[#B91C1C]"
-                                : "bg-[#EEF0E2] text-[#4F5A1F]"
-                            }`}
+                            className="rounded-[4px] bg-[#EEF0E2] px-2 py-0.5 text-[10px] uppercase tracking-[0.06em] text-[#4F5A1F]"
                             style={{
                               fontFamily:
                                 "var(--font-fragment-mono), ui-monospace, monospace",
@@ -394,21 +354,13 @@ export function PackagesShowcase({
 
                           {hasDiscount && discountPct > 0 ? (
                             <span
-                              className={`inline-flex items-center gap-1.5 rounded-[4px] px-2.5 py-1 text-[11px] uppercase tracking-[0.04em] ${
-                                isDoctors
-                                  ? "bg-[#FEE2E2] text-[#B91C1C]"
-                                  : "bg-[#C6DA7E]/55 text-[#192324]"
-                              }`}
+                              className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#C6DA7E]/55 px-2.5 py-1 text-[11px] uppercase tracking-[0.04em] text-[#192324]"
                               style={{
                                 fontFamily:
                                   "var(--font-fragment-mono), ui-monospace, monospace",
                               }}
                             >
-                              <span
-                                className={`h-1.5 w-1.5 ${
-                                  isDoctors ? "bg-[#DC2626]" : "bg-[#4F5A1F]"
-                                }`}
-                              />
+                              <span className="h-1.5 w-1.5 bg-[#4F5A1F]" />
                               SAVE {discountPct}%
                             </span>
                           ) : (
@@ -430,11 +382,7 @@ export function PackagesShowcase({
                             <div
                               key={testName}
                               className={`flex items-center justify-between gap-2 rounded-[6px] px-2.5 py-2 text-xs ${
-                                tIdx === 0
-                                  ? isDoctors
-                                    ? "bg-[#FEE2E2]"
-                                    : "bg-[#EEF0E2]"
-                                  : "bg-white/75"
+                                tIdx === 0 ? "bg-[#EEF0E2]" : "bg-white/75"
                               }`}
                             >
                               <span className="truncate font-medium text-[#192324]">
@@ -451,11 +399,7 @@ export function PackagesShowcase({
                               </span>
                               <span className="h-1.5 w-12 shrink-0 overflow-hidden rounded-full bg-[#192324]/10">
                                 <span
-                                  className={`block h-full rounded-full ${
-                                    isDoctors
-                                      ? "bg-gradient-to-r from-[#B91C1C] to-[#EF4444]"
-                                      : "bg-[#88964F]"
-                                  }`}
+                                  className="block h-full rounded-full bg-[#88964F]"
                                   style={{ width: `${92 - tIdx * 14}%` }}
                                 />
                               </span>
@@ -467,9 +411,7 @@ export function PackagesShowcase({
                         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#192324]/70">
                           <span className="inline-flex items-center gap-1">
                             <FlaskConical
-                              className={`h-3.5 w-3.5 ${
-                                isDoctors ? "text-[#DC2626]" : "text-[#45827E]"
-                              }`}
+                              className="h-3.5 w-3.5 text-[#45827E]"
                               aria-hidden="true"
                             />
                             {pkg.testCount} Tests
@@ -479,18 +421,12 @@ export function PackagesShowcase({
                           </span>
                           <span className="inline-flex items-center gap-1">
                             <Clock
-                              className={`h-3.5 w-3.5 ${
-                                isDoctors ? "text-[#DC2626]" : "text-[#45827E]"
-                              }`}
+                              className="h-3.5 w-3.5 text-[#45827E]"
                               aria-hidden="true"
                             />
                             {pkg.fastingRequired ? "Fasting req." : "No fasting"}
                           </span>
-                          <span
-                            className={`inline-flex items-center gap-1 ${
-                              isDoctors ? "text-[#B91C1C]" : "text-[#4F5A1F]"
-                            }`}
-                          >
+                          <span className="inline-flex items-center gap-1 text-[#4F5A1F]">
                             <Home className="h-3.5 w-3.5" aria-hidden="true" />
                             {pkg.homeCollectionAvailable ? "Home visit" : "Lab"}
                           </span>
@@ -514,9 +450,7 @@ export function PackagesShowcase({
                           onClick={() => onToggleCompare(pkg)}
                           className={`inline-flex min-h-10 items-center justify-center gap-1 rounded-[7px] border px-3 text-xs font-medium transition ${
                             isCompared
-                              ? isDoctors
-                                ? "border-[#DC2626] bg-[#FEE2E2] text-[#B91C1C]"
-                                : "border-[#4F5A1F] bg-[#EEF0E2] text-[#192324]"
+                              ? "border-[#4F5A1F] bg-[#EEF0E2] text-[#192324]"
                               : disableCompare
                               ? "cursor-not-allowed border-[#192324]/10 bg-white/40 text-[#192324]/35"
                               : "border-[#192324]/15 bg-white/90 text-[#192324] hover:bg-white"
@@ -538,11 +472,7 @@ export function PackagesShowcase({
                         <button
                           type="button"
                           onClick={() => onBookNow(pkg)}
-                          className={`inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-[7px] px-4 text-xs font-medium text-white transition sm:w-auto ${
-                            isDoctors
-                              ? "bg-gradient-to-r from-[#B91C1C] via-[#DC2626] to-[#EF4444] shadow-xs hover:brightness-110"
-                              : "bg-[#1F212F] hover:bg-[#32364c]"
-                          }`}
+                          className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-[7px] bg-[#1F212F] px-4 text-xs font-medium text-white transition hover:bg-[#32364c] sm:w-auto"
                         >
                           Book Now
                           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

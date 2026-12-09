@@ -12,7 +12,6 @@ import {
   PLATFORM_DISCLAIMER,
   WHY_CHOOSE_ITEMS,
 } from "@/data/healthPackages";
-import type { PackagesThemeVariant } from "@/data/packagesTheme";
 import { PixelEyebrow, TextBurstSpan } from "./CoframePrimitives";
 
 const ICON_MAP = {
@@ -24,18 +23,11 @@ const ICON_MAP = {
   shieldCheck: ShieldCheck,
 } as const;
 
-export function PackagesTrustAndFAQ({
-  variant = "coframe",
-}: {
-  variant?: PackagesThemeVariant;
-} = {}) {
-  const isDoctors = variant === "doctors";
+export function PackagesTrustAndFAQ() {
   return (
     <div
       data-nav-theme="light"
-      className={`relative z-[15] ${
-        isDoctors ? "bg-[#FFFFFF]" : "bg-[#FDFCFC]"
-      }`}
+      className="relative z-[15] bg-[#FDFCFC]"
     >
       {/* Coframe "Scalable and secure" Split Grid */}
       <section
@@ -48,29 +40,19 @@ export function PackagesTrustAndFAQ({
             <PixelEyebrow label="Trust & Clarity" />
             <h2
               id="cf-trust-heading"
-              className={`mt-4 text-[clamp(32px,4vw,48px)] font-normal leading-[1.05] tracking-[-0.04em] ${
-                isDoctors ? "text-[#111827]" : "text-[#192324]"
-              }`}
+              className="mt-4 text-[clamp(32px,4vw,48px)] font-normal leading-[1.05] tracking-[-0.04em] text-[#192324]"
             >
               Clear and transparent.
               <br />
-              <TextBurstSpan text="Built for informed care." variant={variant} />
+              <TextBurstSpan text="Built for informed care." />
             </h2>
             <p className="mt-4 max-w-[420px] text-[17px] leading-[24px] tracking-[-0.34px] text-[#192324]/65">
               {PLATFORM_DISCLAIMER.primary}
             </p>
-            <div
-              className={`mt-6 rounded-[10px] border p-4 text-xs leading-relaxed text-[#192324]/75 ${
-                isDoctors
-                  ? "border-[#FECACA] bg-[#FEF2F2]"
-                  : "border-[#192324]/10 bg-[#F7F8F6]"
-              }`}
-            >
+            <div className="mt-6 rounded-[10px] border border-[#192324]/10 bg-[#F7F8F6] p-4 text-xs leading-relaxed text-[#192324]/75">
               <p className="flex items-center gap-2 font-semibold text-[#192324]">
                 <ShieldAlert
-                  className={`h-4 w-4 ${
-                    isDoctors ? "text-[#DC2626]" : "text-[#45827E]"
-                  }`}
+                  className="h-4 w-4 text-[#45827E]"
                   aria-hidden="true"
                 />
                 {PLATFORM_DISCLAIMER.heading}
@@ -85,28 +67,17 @@ export function PackagesTrustAndFAQ({
               const Icon = ICON_MAP[item.iconName];
               return (
                 <div key={item.title} className="group flex flex-col gap-4">
-                  <div
-                    className={`relative grid h-20 w-20 place-items-center rounded-[12px] border transition-transform duration-300 group-hover:-translate-y-1 ${
-                      isDoctors
-                        ? "border-[#FECACA] bg-[#FEF2F2]"
-                        : "border-[#192324]/10 bg-[#F3F5F2]"
-                    }`}
-                  >
+                  <div className="relative grid h-20 w-20 place-items-center rounded-[12px] border border-[#192324]/10 bg-[#F3F5F2] transition-transform duration-300 group-hover:-translate-y-1">
                     <div
                       aria-hidden="true"
                       className="absolute inset-2 opacity-35"
                       style={{
-                        backgroundImage: isDoctors
-                          ? "radial-gradient(#DC2626 1px, transparent 1px)"
-                          : "radial-gradient(#192324 1px, transparent 1px)",
+                        backgroundImage:
+                          "radial-gradient(#192324 1px, transparent 1px)",
                         backgroundSize: "6px 6px",
                       }}
                     />
-                    <div
-                      className={`relative grid h-11 w-11 place-items-center rounded-[10px] bg-white shadow-xs ${
-                        isDoctors ? "text-[#DC2626]" : "text-[#192324]"
-                      }`}
-                    >
+                    <div className="relative grid h-11 w-11 place-items-center rounded-[10px] bg-white text-[#192324] shadow-xs">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
                   </div>
@@ -127,9 +98,7 @@ export function PackagesTrustAndFAQ({
       <section
         id="faq"
         aria-labelledby="cf-faq-heading"
-        className={`border-t px-5 py-16 md:px-12 md:py-24 lg:px-20 ${
-          isDoctors ? "border-[#FECACA]" : "border-[#192324]/10"
-        }`}
+        className="border-t border-[#192324]/10 px-5 py-16 md:px-12 md:py-24 lg:px-20"
       >
         <div className="mx-auto max-w-[860px]">
           <div className="text-center">
@@ -142,26 +111,14 @@ export function PackagesTrustAndFAQ({
             </h2>
           </div>
 
-          <div
-            className={`mt-10 divide-y border-y ${
-              isDoctors
-                ? "divide-[#FECACA] border-[#FECACA]"
-                : "divide-[#192324]/10 border-[#192324]/10"
-            }`}
-          >
+          <div className="mt-10 divide-y divide-[#192324]/10 border-y border-[#192324]/10">
             {HEALTH_PACKAGES_FAQ.map((item, idx) => (
               <details
                 key={item.question}
                 open={idx === 0}
                 className="brand-disclosure group"
               >
-                <summary
-                  className={`flex cursor-pointer items-center justify-between gap-4 py-5 text-left text-[16px] font-medium text-[#192324] select-none sm:text-[18px] ${
-                    isDoctors
-                      ? "hover:text-[#DC2626]"
-                      : "hover:text-[#45827E]"
-                  }`}
-                >
+                <summary className="flex cursor-pointer items-center justify-between gap-4 py-5 text-left text-[16px] font-medium text-[#192324] select-none hover:text-[#45827E] sm:text-[18px]">
                   <span>{item.question}</span>
                   <ChevronDown
                     className="h-4 w-4 shrink-0 text-[#192324]/60 transition-transform duration-200 -rotate-90 group-open:rotate-0"

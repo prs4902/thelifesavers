@@ -10,7 +10,6 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { HealthPackage } from "@/data/healthPackages";
-import type { PackagesThemeVariant } from "@/data/packagesTheme";
 
 const WHATSAPP_NUMBER = "917206897771";
 
@@ -18,16 +17,13 @@ interface BookingModalProps {
   pkg: HealthPackage | null;
   initialPincode: string;
   onClose: () => void;
-  variant?: PackagesThemeVariant;
 }
 
 export function BookingModal({
   pkg,
   initialPincode,
   onClose,
-  variant = "coframe",
 }: BookingModalProps) {
-  const isDoctors = variant === "doctors";
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [pincode, setPincode] = useState(initialPincode);
   const [collectionType, setCollectionType] = useState<"home" | "lab">("home");
@@ -138,36 +134,18 @@ export function BookingModal({
       ref={dialogRef}
       aria-labelledby="booking-modal-title"
       {...({ closedby: "any" } as Record<string, string>)}
-      className={`m-auto max-h-[90dvh] w-[min(100%-1.5rem,34rem)] overflow-y-auto rounded-3xl border bg-white p-0 shadow-2xl ${
-        isDoctors
-          ? "border-[#FECACA] text-[#111827]"
-          : "border-[#192324]/15 text-[#192324]"
-      }`}
+      className="m-auto max-h-[90dvh] w-[min(100%-1.5rem,34rem)] overflow-y-auto rounded-3xl border border-[#192324]/15 bg-white p-0 text-[#192324] shadow-2xl"
     >
       {pkg && (
         <div>
-          <div
-            className={`flex items-start justify-between gap-4 border-b px-6 py-5 ${
-              isDoctors
-                ? "border-[#FECACA] bg-gradient-to-r from-[#FEF2F2] to-white"
-                : "border-[#192324]/10 bg-gradient-to-r from-[#EEF0E2]/70 to-[#FDFCFC]"
-            }`}
-          >
+          <div className="flex items-start justify-between gap-4 border-b border-[#192324]/10 bg-gradient-to-r from-[#EEF0E2]/70 to-[#FDFCFC] px-6 py-5">
             <div>
-              <span
-                className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                  isDoctors
-                    ? "bg-[#FEE2E2] text-[#B91C1C]"
-                    : "bg-[#EEF0E2] text-[#4F5A1F]"
-                }`}
-              >
+              <span className="inline-block rounded-full bg-[#EEF0E2] px-2.5 py-0.5 text-[11px] font-bold text-[#4F5A1F]">
                 Booking Summary • WhatsApp
               </span>
               <h2
                 id="booking-modal-title"
-                className={`mt-1 text-lg font-extrabold ${
-                  isDoctors ? "text-[#111827]" : "text-[#192324]"
-                }`}
+                className="mt-1 text-lg font-extrabold text-[#192324]"
               >
                 {pkg.name}
               </h2>
@@ -185,20 +163,10 @@ export function BookingModal({
           <div className="p-6">
             {submitted ? (
               <div className="space-y-4 text-center">
-                <div
-                  className={`mx-auto grid h-14 w-14 place-items-center rounded-full ${
-                    isDoctors
-                      ? "bg-[#FEE2E2] text-[#DC2626]"
-                      : "bg-[#EEF0E2] text-[#4F5A1F]"
-                  }`}
-                >
+                <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[#EEF0E2] text-[#4F5A1F]">
                   <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
                 </div>
-                <h3
-                  className={`text-lg font-extrabold ${
-                    isDoctors ? "text-[#111827]" : "text-[#192324]"
-                  }`}
-                >
+                <h3 className="text-lg font-extrabold text-[#192324]">
                   Opening WhatsApp (+91 72068 97771)
                 </h3>
                 <p className="text-sm leading-relaxed text-slate-600">
@@ -218,11 +186,7 @@ export function BookingModal({
                       href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-bold text-white shadow-md transition ${
-                        isDoctors
-                          ? "bg-gradient-to-r from-[#B91C1C] via-[#DC2626] to-[#EF4444] hover:brightness-110"
-                          : "bg-[#1F212F] hover:bg-[#32364c]"
-                      }`}
+                      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#1F212F] px-6 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-[#32364c]"
                     >
                       <MessageCircle className="h-4 w-4" aria-hidden="true" />
                       Send on WhatsApp
@@ -239,21 +203,11 @@ export function BookingModal({
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-                <div
-                  className={`flex items-center justify-between rounded-2xl border px-4 py-3 text-sm ${
-                    isDoctors
-                      ? "border-[#FECACA]/70 bg-[#FEF2F2]/60"
-                      : "border-[#192324]/10 bg-[#F7F8F6]"
-                  }`}
-                >
+                <div className="flex items-center justify-between rounded-2xl border border-[#192324]/10 bg-[#F7F8F6] px-4 py-3 text-sm">
                   <span className="font-semibold text-slate-700">
                     Indicative Package Price
                   </span>
-                  <span
-                    className={`text-lg font-black ${
-                      isDoctors ? "text-[#111827]" : "text-[#192324]"
-                    }`}
-                  >
+                  <span className="text-lg font-black text-[#192324]">
                     ₹{pkg.price.toLocaleString("en-IN")}
                   </span>
                 </div>
@@ -267,9 +221,7 @@ export function BookingModal({
                   </label>
                   <div className="relative mt-1.5">
                     <MapPin
-                      className={`pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 ${
-                        isDoctors ? "text-[#DC2626]" : "text-[#45827E]"
-                      }`}
+                      className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#45827E]"
                       aria-hidden="true"
                     />
                     <input
@@ -283,11 +235,7 @@ export function BookingModal({
                         setPincode(e.target.value.replace(/\D/g, ""))
                       }
                       placeholder="e.g. 110001"
-                      className={`min-h-11 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-sm text-slate-900 focus:outline-none focus:ring-2 ${
-                        isDoctors
-                          ? "focus:border-[#DC2626] focus:ring-[#FECACA]"
-                          : "focus:border-[#88964F] focus:ring-[#88964F]/25"
-                      }`}
+                      className="min-h-11 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-sm text-slate-900 focus:border-[#88964F] focus:outline-none focus:ring-2 focus:ring-[#88964F]/25"
                     />
                   </div>
                 </div>
@@ -300,9 +248,7 @@ export function BookingModal({
                     <label
                       className={`flex min-h-11 cursor-pointer items-center justify-center rounded-xl border px-3 text-xs font-bold transition ${
                         collectionType === "home"
-                          ? isDoctors
-                            ? "border-[#DC2626] bg-[#FEF2F2] text-[#B91C1C]"
-                            : "border-[#4F5A1F] bg-[#EEF0E2] text-[#192324]"
+                          ? "border-[#4F5A1F] bg-[#EEF0E2] text-[#192324]"
                           : "border-slate-200 text-slate-700 hover:bg-slate-50"
                       }`}
                     >
@@ -319,9 +265,7 @@ export function BookingModal({
                     <label
                       className={`flex min-h-11 cursor-pointer items-center justify-center rounded-xl border px-3 text-xs font-bold transition ${
                         collectionType === "lab"
-                          ? isDoctors
-                            ? "border-[#DC2626] bg-[#FEF2F2] text-[#B91C1C]"
-                            : "border-[#4F5A1F] bg-[#EEF0E2] text-[#192324]"
+                          ? "border-[#4F5A1F] bg-[#EEF0E2] text-[#192324]"
                           : "border-slate-200 text-slate-700 hover:bg-slate-50"
                       }`}
                     >
@@ -354,11 +298,7 @@ export function BookingModal({
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Full name"
-                      className={`mt-1.5 min-h-11 w-full rounded-xl border border-slate-200 px-3 text-sm text-slate-900 focus:outline-none focus:ring-2 ${
-                        isDoctors
-                          ? "focus:border-[#DC2626] focus:ring-[#FECACA]"
-                          : "focus:border-[#88964F] focus:ring-[#88964F]/25"
-                      }`}
+                      className="mt-1.5 min-h-11 w-full rounded-xl border border-slate-200 px-3 text-sm text-slate-900 focus:border-[#88964F] focus:outline-none focus:ring-2 focus:ring-[#88964F]/25"
                     />
                   </div>
                   <div>
@@ -380,11 +320,7 @@ export function BookingModal({
                         setPhone(e.target.value.replace(/\D/g, ""))
                       }
                       placeholder="10-digit mobile"
-                      className={`mt-1.5 min-h-11 w-full rounded-xl border border-slate-200 px-3 text-sm text-slate-900 focus:outline-none focus:ring-2 ${
-                        isDoctors
-                          ? "focus:border-[#DC2626] focus:ring-[#FECACA]"
-                          : "focus:border-[#88964F] focus:ring-[#88964F]/25"
-                      }`}
+                      className="mt-1.5 min-h-11 w-full rounded-xl border border-slate-200 px-3 text-sm text-slate-900 focus:border-[#88964F] focus:outline-none focus:ring-2 focus:ring-[#88964F]/25"
                     />
                   </div>
                 </div>
@@ -392,11 +328,7 @@ export function BookingModal({
                 {errorMsg && (
                   <p
                     role="alert"
-                    className={`rounded-xl px-3 py-2 text-xs font-semibold ${
-                      isDoctors
-                        ? "bg-[#FEE2E2] text-[#B91C1C]"
-                        : "bg-rose-50 text-rose-800"
-                    }`}
+                    className="rounded-xl bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-800"
                   >
                     {errorMsg}
                   </p>
@@ -404,9 +336,7 @@ export function BookingModal({
 
                 <p className="flex items-start gap-2 text-[11px] leading-relaxed text-slate-500">
                   <ShieldCheck
-                    className={`mt-0.5 h-4 w-4 shrink-0 ${
-                      isDoctors ? "text-[#DC2626]" : "text-[#45827E]"
-                    }`}
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#45827E]"
                     aria-hidden="true"
                   />
                   <span>
@@ -417,11 +347,7 @@ export function BookingModal({
 
                 <button
                   type="submit"
-                  className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white shadow-md transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 ${
-                    isDoctors
-                      ? "bg-gradient-to-r from-[#B91C1C] via-[#DC2626] to-[#EF4444] hover:brightness-110 focus-visible:outline-[#B91C1C]"
-                      : "bg-[#1F212F] hover:bg-[#32364c] focus-visible:outline-[#1F212F]"
-                  }`}
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1F212F] px-6 py-3 text-sm font-bold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#32364c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F212F]"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   Book on WhatsApp (+91 72068 97771)

@@ -2,10 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { HOW_IT_WORKS_STEPS } from "@/data/healthPackages";
-import {
-  getPackagesTheme,
-  type PackagesThemeVariant,
-} from "@/data/packagesTheme";
+import { PACKAGES_THEME } from "@/data/packagesTheme";
 
 interface PathSegment {
   pts: [number, number][];
@@ -244,12 +241,8 @@ const MOBILE_CONFIG: FunnelLayoutConfig = (() => {
   };
 })();
 
-export function HowItWorks({
-  variant = "coframe",
-}: {
-  variant?: PackagesThemeVariant;
-} = {}) {
-  const themeCfg = getPackagesTheme(variant);
+export function HowItWorks() {
+  const themeCfg = PACKAGES_THEME;
   const outerRef = useRef<HTMLDivElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
   const bgCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -548,7 +541,6 @@ export function HowItWorks({
     <section
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      data-theme-variant={variant}
       className="relative"
       style={{ background: themeCfg.funnelBg }}
     >

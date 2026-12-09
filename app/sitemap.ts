@@ -14,11 +14,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.95,
     },
-    {
-      url: "https://example.com/explore-package-same-theme",
-      lastModified: "2026-12-09",
-      changeFrequency: "weekly",
-      priority: 0.95,
-    },
   ];
 }

@@ -18,10 +18,7 @@ import {
   type BodyTestCategory,
   type OrganId,
 } from "@/data/bodyTests";
-import {
-  getPackagesTheme,
-  type PackagesThemeVariant,
-} from "@/data/packagesTheme";
+import { PACKAGES_THEME } from "@/data/packagesTheme";
 import { HumanBodySvg } from "./HumanBodySvg";
 
 interface PathSegment {
@@ -40,7 +37,6 @@ interface ResampledPath extends PathSegment {
 interface BodyTestExplorerProps {
   onExplorePackages?: (searchQuery: string) => void;
   exploreTargetId?: string;
-  variant?: PackagesThemeVariant;
 }
 
 const clamp = (val: number, min = 0, max = 1) =>
@@ -149,9 +145,8 @@ function CategoryIcon({ category }: { category: BodyTestCategory }) {
 export function BodyTestExplorer({
   onExplorePackages,
   exploreTargetId = "packages-showcase",
-  variant = "coframe",
 }: BodyTestExplorerProps) {
-  const themeCfg = getPackagesTheme(variant);
+  const themeCfg = PACKAGES_THEME;
   const outerRef = useRef<HTMLDivElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
   const bgCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -800,7 +795,6 @@ export function BodyTestExplorer({
         id="body-tests-explorer"
         aria-labelledby="body-tests-heading-mobile"
         data-nav-theme="dark"
-        data-theme-variant={variant}
         className="relative z-[17] overflow-hidden px-4 py-16 text-[#ECEFEA]"
         style={{ background: themeCfg.funnelBg }}
       >
@@ -852,8 +846,6 @@ export function BodyTestExplorer({
                   style={{
                     background: active
                       ? `rgba(${themeCfg.funnelPixelRgb}, 0.14)`
-                      : themeCfg.isDoctors
-                      ? "rgba(34, 15, 19, 0.94)"
                       : "rgba(37, 42, 45, 0.94)",
                     borderColor: active
                       ? themeCfg.funnelAccent
@@ -1016,7 +1008,6 @@ export function BodyTestExplorer({
         id="body-tests-explorer"
         aria-labelledby="body-tests-heading"
         data-nav-theme="dark"
-        data-theme-variant={variant}
         className="relative z-[17]"
         style={{ background: themeCfg.funnelBg }}
       >
@@ -1268,15 +1259,9 @@ export function BodyTestExplorer({
                         borderRadius: 9,
                         padding: "10px 12px",
                         opacity: isMatched ? 1 : 0.32,
-                        borderColor: isSelected
-                          ? themeCfg.isDoctors
-                            ? "#FFFFFF"
-                            : "#E6F4EA"
-                          : undefined,
+                        borderColor: isSelected ? "#E6F4EA" : undefined,
                         boxShadow: isSelected
-                          ? themeCfg.isDoctors
-                            ? "0 0 26px rgba(220, 38, 38, 0.72), inset 0 0 0 1px rgba(255, 255, 255, 0.92)"
-                            : "0 0 26px rgba(230, 244, 234, 0.92), inset 0 0 0 1px #E6F4EA"
+                          ? "0 0 26px rgba(230, 244, 234, 0.92), inset 0 0 0 1px #E6F4EA"
                           : undefined,
                       }}
                     >
@@ -1365,21 +1350,15 @@ export function BodyTestExplorer({
                     style={{
                       background: active
                         ? `rgba(${themeCfg.funnelPixelRgb}, 0.14)`
-                        : themeCfg.isDoctors
-                        ? "rgba(34, 15, 19, 0.72)"
                         : "rgba(37, 42, 45, 0.72)",
                       borderColor: active
-                        ? themeCfg.isDoctors
-                          ? "#FFFFFF"
-                          : "#E6F4EA"
+                        ? "#E6F4EA"
                         : "rgba(255, 255, 255, 0.08)",
                       color: active
                         ? "#FFFFFF"
                         : `rgba(${themeCfg.funnelPixelRgb}, 0.68)`,
                       boxShadow: active
-                        ? themeCfg.isDoctors
-                          ? "0 0 14px rgba(220, 38, 38, 0.36)"
-                          : "0 0 14px rgba(230, 244, 234, 0.25)"
+                        ? "0 0 14px rgba(230, 244, 234, 0.25)"
                         : "none",
                     }}
                   >

@@ -2,10 +2,7 @@
 
 import { ArrowRight, CheckCircle2, MapPin, Search } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import {
-  getPackagesTheme,
-  type PackagesThemeVariant,
-} from "@/data/packagesTheme";
+import { PACKAGES_THEME } from "@/data/packagesTheme";
 
 interface PackagesHeroProps {
   searchQuery: string;
@@ -13,7 +10,6 @@ interface PackagesHeroProps {
   pincode: string;
   onPincodeSubmit: (pin: string) => void;
   pincodeStatus: { valid: boolean; message: string } | null;
-  variant?: PackagesThemeVariant;
 }
 
 const PANEL_MARQUEE = [
@@ -33,9 +29,8 @@ export function PackagesHero({
   pincode,
   onPincodeSubmit,
   pincodeStatus,
-  variant = "coframe",
 }: PackagesHeroProps) {
-  const t = getPackagesTheme(variant);
+  const t = PACKAGES_THEME;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [pinInput, setPinInput] = useState(pincode);
 

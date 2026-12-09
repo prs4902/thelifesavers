@@ -2,10 +2,7 @@
 
 import { ArrowRight, CheckCircle2, Minus, Plus, Trash2, X } from "lucide-react";
 import type { HealthPackage } from "@/data/healthPackages";
-import {
-  getPackagesTheme,
-  type PackagesThemeVariant,
-} from "@/data/packagesTheme";
+import { PACKAGES_THEME } from "@/data/packagesTheme";
 import { PixelEyebrow } from "./CoframePrimitives";
 
 interface PackagesComparisonProps {
@@ -15,7 +12,6 @@ interface PackagesComparisonProps {
   onClearCompare: () => void;
   onBookNow: (pkg: HealthPackage) => void;
   onViewTests: (pkg: HealthPackage) => void;
-  variant?: PackagesThemeVariant;
 }
 
 export function PackagesComparison({
@@ -25,9 +21,8 @@ export function PackagesComparison({
   onClearCompare,
   onBookNow,
   onViewTests,
-  variant = "coframe",
 }: PackagesComparisonProps) {
-  const t = getPackagesTheme(variant);
+  const t = PACKAGES_THEME;
   const allCategories = Array.from(
     new Set(
       selectedPackages.flatMap((pkg) =>
@@ -99,11 +94,7 @@ export function PackagesComparison({
                     key={pkg.id}
                     type="button"
                     onClick={() => onToggleCompare(pkg)}
-                    className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3.5 text-xs font-medium text-white/85 transition hover:bg-white/10 ${
-                      t.isDoctors
-                        ? "hover:border-[#FECACA]/60"
-                        : "hover:border-[#C6DA7E]/60"
-                    }`}
+                    className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3.5 text-xs font-medium text-white/85 transition hover:border-[#C6DA7E]/60 hover:bg-white/10"
                   >
                     <Plus
                       className={`h-3.5 w-3.5 ${t.compareAccentText}`}
@@ -245,9 +236,9 @@ export function PackagesComparison({
                       {selectedPackages.map((pkg) => (
                         <td
                           key={pkg.id}
-                          className={`px-5 py-3.5 text-xs ${
-                            t.isDoctors ? "text-[#FECACA]" : "text-[#E6F4EA]"
-                          } ${pkg.featured ? t.compareFeaturedCellBg : ""}`}
+                          className={`px-5 py-3.5 text-xs text-[#E6F4EA] ${
+                            pkg.featured ? t.compareFeaturedCellBg : ""
+                          }`}
                         >
                           {pkg.homeCollectionAvailable
                             ? "Available where offered"

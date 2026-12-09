@@ -3,24 +3,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import {
-  getPackagesTheme,
-  type PackagesThemeVariant,
-} from "@/data/packagesTheme";
+import { PACKAGES_THEME } from "@/data/packagesTheme";
 import { PixelEyebrow } from "./CoframePrimitives";
 
 export function PackagesFooter({
   onBookLabTest,
-  variant = "coframe",
   brandTitle = "Packages Page Design",
   logoSrc,
 }: {
   onBookLabTest: () => void;
-  variant?: PackagesThemeVariant;
   brandTitle?: string;
   logoSrc?: string;
 }) {
-  const t = getPackagesTheme(variant);
+  const t = PACKAGES_THEME;
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -114,11 +109,7 @@ export function PackagesFooter({
               <button
                 type="button"
                 onClick={onBookLabTest}
-                className={`inline-flex h-10 items-center rounded-[6px] px-4 text-[16px] tracking-[-0.3px] transition ${
-                  t.isDoctors
-                    ? "bg-gradient-to-r from-[#B91C1C] via-[#DC2626] to-[#EF4444] text-white hover:brightness-110"
-                    : "bg-[#FDFCFC] text-[#1F212F] hover:bg-white"
-                }`}
+                className="inline-flex h-10 items-center rounded-[6px] bg-[#FDFCFC] px-4 text-[16px] tracking-[-0.3px] text-[#1F212F] transition hover:bg-white"
               >
                 Book a lab test
               </button>
@@ -158,14 +149,8 @@ export function PackagesFooter({
                     className="h-8 w-8 rounded-[6px] bg-white/95 object-contain p-0.5"
                   />
                 ) : (
-                  <span
-                    className={`grid h-7 w-7 place-items-center rounded-[6px] text-xs font-bold ${
-                      t.isDoctors
-                        ? "bg-[#DC2626] text-white"
-                        : "bg-white text-[#1E2024]"
-                    }`}
-                  >
-                    {t.isDoctors ? "+" : "P"}
+                  <span className="grid h-7 w-7 place-items-center rounded-[6px] bg-white text-xs font-bold text-[#1E2024]">
+                    P
                   </span>
                 )}
                 <span className="text-base font-medium">

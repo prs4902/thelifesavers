@@ -16,10 +16,6 @@ import {
   type HealthPackage,
   type PackageCategory,
 } from "@/data/healthPackages";
-import {
-  getPackagesTheme,
-  type PackagesThemeVariant,
-} from "@/data/packagesTheme";
 import { PackagesComparison } from "./PackagesComparison";
 import { PackagesFooter } from "./PackagesFooter";
 import { PackagesHero } from "./PackagesHero";
@@ -29,16 +25,13 @@ import { PackagesWalkthrough } from "./PackagesWalkthrough";
 
 export function PackagesPageClient({
   trustAndFaqSection,
-  variant = "coframe",
   brandTitle = "Packages Page Design",
   logoSrc,
 }: {
   trustAndFaqSection: React.ReactNode;
-  variant?: PackagesThemeVariant;
   brandTitle?: string;
   logoSrc?: string;
 }) {
-  const themeCfg = getPackagesTheme(variant);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] =
     useState<PackageCategory>("All Packages");
@@ -172,7 +165,6 @@ export function PackagesPageClient({
 
         <PackagesNavbar
           onQuickBook={handleQuickBook}
-          variant={variant}
           brandTitle={brandTitle}
           logoSrc={logoSrc}
         />
@@ -184,10 +176,9 @@ export function PackagesPageClient({
             pincode={pincode}
             onPincodeSubmit={handlePincodeSubmit}
             pincodeStatus={pincodeStatus}
-            variant={variant}
           />
 
-          <PackagesWalkthrough variant={variant} />
+          <PackagesWalkthrough />
 
           <PackagesShowcase
             packages={filteredPackages}
@@ -207,16 +198,14 @@ export function PackagesPageClient({
             onViewTests={(pkg) => setDetailsPkg(pkg)}
             onToggleCompare={handleToggleCompare}
             onBookNow={(pkg) => setBookingPkg(pkg)}
-            variant={variant}
           />
 
           {/* Sticky Scroll Funnel ("How Booking Works") + Body Explorer */}
           <div data-nav-theme="dark" className="relative z-[17]">
-            <HowItWorks variant={variant} />
+            <HowItWorks />
             <BodyTestExplorer
               onExplorePackages={(query) => setSearchQuery(query)}
               exploreTargetId="packages-showcase"
-              variant={variant}
             />
           </div>
 
@@ -227,14 +216,12 @@ export function PackagesPageClient({
             onClearCompare={() => setComparedIds([])}
             onBookNow={(pkg) => setBookingPkg(pkg)}
             onViewTests={(pkg) => setDetailsPkg(pkg)}
-            variant={variant}
           />
 
           {trustAndFaqSection}
 
           <PackagesFooter
             onBookLabTest={handleQuickBook}
-            variant={variant}
             brandTitle={brandTitle}
             logoSrc={logoSrc}
           />
@@ -249,21 +236,11 @@ export function PackagesPageClient({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 20 }}
               transition={{ duration: 0.2 }}
-              className={`fixed bottom-4 left-1/2 z-40 w-[min(100%-1.5rem,44rem)] -translate-x-1/2 rounded-full border px-4 py-2.5 text-white shadow-[0_18px_45px_rgba(0,0,0,0.3)] backdrop-blur-md ${
-                themeCfg.isDoctors
-                  ? "border-[#FECACA]/25 bg-[#13090B]/95"
-                  : "border-white/20 bg-[#1F212F]/95"
-              }`}
+              className="fixed bottom-4 left-1/2 z-40 w-[min(100%-1.5rem,44rem)] -translate-x-1/2 rounded-full border border-white/20 bg-[#1F212F]/95 px-4 py-2.5 text-white shadow-[0_18px_45px_rgba(0,0,0,0.3)] backdrop-blur-md"
             >
               <div className="flex items-center justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <span
-                    className={`grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 ${
-                      themeCfg.isDoctors
-                        ? "text-[#FCA5A5]"
-                        : "text-[#C6DA7E]"
-                    }`}
-                  >
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 text-[#C6DA7E]">
                     <GitCompareArrows className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <p className="truncate text-xs text-white/85">
@@ -285,11 +262,7 @@ export function PackagesPageClient({
                   </button>
                   <a
                     href="#compare-packages"
-                    className={`inline-flex h-8 items-center gap-1 rounded-full px-3.5 text-xs font-medium transition ${
-                      themeCfg.isDoctors
-                        ? "bg-gradient-to-r from-[#B91C1C] via-[#DC2626] to-[#EF4444] text-white hover:brightness-110"
-                        : "bg-white text-[#1F212F] hover:bg-[#E6F4EA]"
-                    }`}
+                    className="inline-flex h-8 items-center gap-1 rounded-full bg-white px-3.5 text-xs font-medium text-[#1F212F] transition hover:bg-[#E6F4EA]"
                   >
                     Compare
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -304,7 +277,6 @@ export function PackagesPageClient({
           pkg={detailsPkg}
           onClose={() => setDetailsPkg(null)}
           onBookNow={(pkg) => setBookingPkg(pkg)}
-          variant={variant}
         />
 
         <BookingModal
@@ -312,7 +284,6 @@ export function PackagesPageClient({
           pkg={bookingPkg}
           initialPincode={pincode}
           onClose={() => setBookingPkg(null)}
-          variant={variant}
         />
       </div>
     </MotionConfig>
