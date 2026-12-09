@@ -50,6 +50,8 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div
             style={{
+              display: "flex",
+              flexDirection: "column",
               fontSize: "62px",
               fontWeight: 600,
               lineHeight: 1.08,
@@ -58,8 +60,8 @@ export default function OpenGraphImage() {
               color: "#171717",
             }}
           >
-            Your health checkup.{" "}
-            <span style={{ color: "#DE2825" }}>Made simpler.</span>
+            <div>Your health checkup.</div>
+            <div style={{ color: "#DE2825" }}>Made simpler.</div>
           </div>
           <div
             style={{
